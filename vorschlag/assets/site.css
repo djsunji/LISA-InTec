@@ -1,8 +1,8 @@
 /* LISA inTec · Vorschlag 2
-   Layout: weisse Seite mit Zeichnungsraster. Leitmotiv ist der Weg der Glasfaser
+   Layout: helle Seite mit sanften Farbverläufen in den Logofarben. Leitmotiv ist der Weg der Glasfaser
    von der Zentrale bis ins Heimnetz, gezeichnet als Gebäudeschnitt.
    Farben aus dem Logo: Dunkelblau, Hellblau und die drei Faserfarben im «A».
-   Bewusst nur hell (Wunsch des Kunden: weisser Hintergrund). */
+   Bewusst nur hell (Wunsch des Kunden: heller Hintergrund). */
 :root {
   --bg: #ffffff;
   --tint: #f4f7fc;
@@ -27,6 +27,12 @@
   --r-lg: 12px;
   --header-h: 4.5rem;
   --shadow: 0 30px 60px -42px rgba(11, 21, 51, .55);
+  --aurora:
+    radial-gradient(46rem 30rem at 92% -6%, rgba(35, 144, 230, .24), transparent 62%),
+    radial-gradient(34rem 26rem at -4% 4%, rgba(231, 176, 33, .17), transparent 60%),
+    radial-gradient(42rem 28rem at 24% 104%, rgba(207, 0, 106, .12), transparent 62%),
+    radial-gradient(38rem 28rem at 102% 96%, rgba(134, 184, 51, .17), transparent 60%),
+    linear-gradient(180deg, #f1f6ff 0%, #fbfcff 100%);
   color-scheme: light;
 }
 
@@ -131,31 +137,25 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Abschnitte */
 .section { padding-block: clamp(4rem, 9vw, 7rem); }
-.section-tint { background: var(--tint); }
+.section-tint { background: radial-gradient(52rem 30rem at 100% 55%, rgba(35, 144, 230, .10), transparent 62%), radial-gradient(40rem 28rem at 0% 100%, rgba(207, 0, 106, .06), transparent 60%), var(--tint); }
 .section-head { display: grid; gap: 1rem; max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.25rem); }
 .ribbon { height: 8px; background:
   linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 2px no-repeat,
   linear-gradient(var(--green), var(--green)) 0 50% / 100% 2px no-repeat,
   linear-gradient(var(--magenta), var(--magenta)) 0 100% / 100% 2px no-repeat; }
 
-/* Fotos mit Ersatzmuster, falls ein Bild nicht lädt */
+/* Fotos mit Ersatzgrafik (leuchtende Fasern), falls ein Bild nicht lädt */
 .ph {
-  position: relative; overflow: hidden; background-color: var(--tint-2);
-  background-image:
-    radial-gradient(circle at 28% 35%, rgba(35, 144, 230, .28), transparent 55%),
-    radial-gradient(circle at 80% 75%, rgba(207, 0, 106, .14), transparent 50%),
-    repeating-linear-gradient(118deg, rgba(0, 48, 148, .07) 0 2px, transparent 2px 16px);
+  position: relative; overflow: hidden; background-color: #edf3fd;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e8f1ff'/%3E%3Cstop offset='1' stop-color='%23f7edf6'/%3E%3C/linearGradient%3E%3CradialGradient id='h' cx='.3' cy='.75' r='.6'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cfilter id='b' x='-5%25' y='-20%25' width='110%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3CradialGradient id='d1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.3' stop-color='%2386b833'/%3E%3Cstop offset='1' stop-color='%2386b833' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='d3'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.3' stop-color='%232390e6'/%3E%3Cstop offset='1' stop-color='%232390e6' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='d6'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.3' stop-color='%2386b833'/%3E%3Cstop offset='1' stop-color='%2386b833' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='d8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.3' stop-color='%232390e6'/%3E%3Cstop offset='1' stop-color='%232390e6' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Crect width='800' height='600' fill='url(%23h)'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg filter='url(%23b)' stroke-width='8' opacity='.35'%3E%3Cpath stroke='%23e7b021' d='M-40 410C230 410 370 60 840 60'/%3E%3Cpath stroke='%2386b833' d='M-40 415C230 415 370 120 840 120'/%3E%3Cpath stroke='%23cf006a' d='M-40 420C230 420 370 180 840 180'/%3E%3Cpath stroke='%232390e6' d='M-40 425C230 425 370 240 840 240'/%3E%3Cpath stroke='%23003094' d='M-40 430C230 430 370 300 840 300'/%3E%3Cpath stroke='%23e7b021' d='M-40 435C230 435 370 360 840 360'/%3E%3Cpath stroke='%2386b833' d='M-40 440C230 440 370 420 840 420'/%3E%3Cpath stroke='%23cf006a' d='M-40 445C230 445 370 480 840 480'/%3E%3Cpath stroke='%232390e6' d='M-40 450C230 450 370 540 840 540'/%3E%3C/g%3E%3Cg stroke-width='2.2' opacity='.85'%3E%3Cpath stroke='%23e7b021' d='M-40 410C230 410 370 60 840 60'/%3E%3Cpath stroke='%2386b833' d='M-40 415C230 415 370 120 840 120'/%3E%3Cpath stroke='%23cf006a' d='M-40 420C230 420 370 180 840 180'/%3E%3Cpath stroke='%232390e6' d='M-40 425C230 425 370 240 840 240'/%3E%3Cpath stroke='%23003094' d='M-40 430C230 430 370 300 840 300'/%3E%3Cpath stroke='%23e7b021' d='M-40 435C230 435 370 360 840 360'/%3E%3Cpath stroke='%2386b833' d='M-40 440C230 440 370 420 840 420'/%3E%3Cpath stroke='%23cf006a' d='M-40 445C230 445 370 480 840 480'/%3E%3Cpath stroke='%232390e6' d='M-40 450C230 450 370 540 840 540'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='422' cy='215' r='16' fill='url(%23d1)'/%3E%3Ccircle cx='310' cy='338' r='16' fill='url(%23d3)'/%3E%3Ccircle cx='503' cy='424' r='16' fill='url(%23d6)'/%3E%3Ccircle cx='364' cy='502' r='16' fill='url(%23d8)'/%3E%3C/svg%3E");
+  background-size: cover; background-position: center;
 }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Hero */
-.hero { position: relative; isolation: isolate; padding-block: clamp(2rem, 5vw, 4.25rem) clamp(2.5rem, 6vw, 4.5rem); }
-.hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent);
-}
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--aurora); padding-block: clamp(2rem, 5vw, 4.25rem) clamp(5.5rem, 11vw, 8.5rem); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5rem; z-index: -2; pointer-events: none; background: linear-gradient(180deg, rgba(244, 247, 252, 0), var(--tint)); }
+.hero-fibers { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(6.5rem, 12vw, 9.5rem); z-index: -1; pointer-events: none; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; }
 .hero-copy { display: grid; gap: 1.35rem; align-content: center; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
@@ -325,14 +325,14 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 40rem) { .values { grid-template-columns: 1fr; } }
 
 /* Schlussaufruf mit Faser-Animation */
-.cta { position: relative; isolation: isolate; overflow: hidden; background: var(--tint); border-top: 1px solid var(--line); }
+.cta { position: relative; isolation: isolate; overflow: hidden; background: var(--aurora); border-top: 1px solid var(--line); }
 .cta canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-.cta::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--tint) 28%, color-mix(in srgb, var(--tint) 70%, transparent) 50%, transparent 78%); }
+.cta::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(244, 248, 255, .94) 26%, rgba(244, 248, 255, .55) 50%, transparent 78%); }
 .cta .wrap { padding-block: clamp(3.75rem, 9vw, 6.5rem); }
 .cta-inner { max-width: 36rem; display: grid; gap: 1.2rem; justify-items: start; }
 .cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
 .cta-meta { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .92rem; color: var(--muted); }
-@media (max-width: 52rem) { .cta::after { background: linear-gradient(180deg, var(--tint) 45%, color-mix(in srgb, var(--tint) 60%, transparent) 75%, transparent); } }
+@media (max-width: 52rem) { .cta::after { background: linear-gradient(180deg, rgba(244, 248, 255, .94) 45%, rgba(244, 248, 255, .5) 75%, transparent); } }
 
 /* Erreichbarkeit */
 .open-now { display: inline-flex; align-items: center; gap: .5rem; font-size: .92rem; font-weight: 600; color: var(--ink); }
@@ -352,7 +352,7 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 34rem) { .footer-grid { grid-template-columns: 1fr; } }
 
 /* Unterseiten: Kopf mit ausgeblendetem Foto */
-.page-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); padding-block: clamp(2.25rem, 5.5vw, 4.25rem) clamp(2.5rem, 6vw, 4.5rem); }
+.page-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--aurora); border-bottom: 1px solid var(--line); padding-block: clamp(2.25rem, 5.5vw, 4.25rem) clamp(2.5rem, 6vw, 4.5rem); }
 .page-hero-bg { position: absolute; inset: 0 0 0 42%; z-index: -1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%); mask-image: linear-gradient(90deg, transparent, #000 55%); }
 .page-hero-copy { display: grid; gap: 1.1rem; max-width: 40rem; }
 .page-hero .h-xl { font-size: clamp(2rem, 4.4vw, 3.3rem); }
