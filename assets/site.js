@@ -1,4 +1,4 @@
-/* LISA inTec · Vorschlag 2 · Interaktionen, ohne Bibliotheken */
+/* LISA inTec · Website · Interaktionen, ohne Bibliotheken */
 (function () {
   "use strict";
   var doc = document;
