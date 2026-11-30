@@ -5,7 +5,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
-  /* Fotos: Lädt ein Bild nicht, wird es ausgeblendet und das Ersatzmuster bleibt sichtbar */
+  /* Fotos: Lädt ein Bild nicht, wird es ausgeblendet und die Ersatzgrafik bleibt sichtbar */
   each(doc.querySelectorAll("img[data-photo]"), function (img) {
     var hide = function () { img.hidden = true; };
     if (img.complete && img.naturalWidth === 0) hide();
@@ -266,6 +266,84 @@
     });
     if (copyBtn) copyBtn.addEventListener("click", function () { copyText(outText.value, copyBtn); });
   }
+
+  /* Startbild: ein leuchtendes Glasfaserband in den Logofarben, das sanft wogt */
+  (function () {
+    var cv = doc.querySelector(".hero-fibers");
+    if (!cv || !cv.getContext) return;
+    var c2 = cv.getContext("2d");
+    var hex = ["#e7b021", "#86b833", "#cf006a", "#2390e6", "#003094", "#e7b021", "#86b833", "#cf006a", "#2390e6"];
+    var tone = hex.map(function (h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
+    var m = hex.length, w = 0, h = 0, time = 0, frame = 0, seen = false, prev = 0, dots = [];
+
+    // Höhe einer Faser an der Stelle x: gemeinsame Welle, dazu ein Auf- und Zufächern entlang des Bandes
+    function fy(i, x) {
+      var k = i - (m - 1) / 2, p = x / Math.max(w, 640);
+      var spread = h * (0.03 + 0.026 * (0.5 + 0.5 * Math.sin(p * 5.4 + time * 0.00032)));
+      return h * 0.52 + k * spread
+        + Math.sin(p * 8 + time * 0.00042 + k * 0.12) * h * 0.15
+        + Math.sin(p * 17 - time * 0.00027 + k * 0.35) * h * 0.03;
+    }
+    function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+    function paint() {
+      var step = 6;
+      c2.clearRect(0, 0, w, h);
+      c2.lineCap = "round"; c2.lineJoin = "round";
+      for (var pass = 0; pass < 2; pass++) {
+        c2.lineWidth = pass ? 1.6 : 6;
+        for (var i = 0; i < m; i++) {
+          c2.beginPath();
+          for (var x = -step; x <= w + step; x += step) {
+            if (x === -step) c2.moveTo(x, fy(i, x)); else c2.lineTo(x, fy(i, x));
+          }
+          c2.strokeStyle = rgba(tone[i], pass ? 0.62 : 0.1);
+          c2.stroke();
+        }
+      }
+      for (var j = 0; j < dots.length; j++) {
+        var d = dots[j], c = tone[d.i], px = d.x, py = fy(d.i, px);
+        var g = c2.createRadialGradient(px, py, 0, px, py, 12);
+        g.addColorStop(0, "rgba(255,255,255,1)");
+        g.addColorStop(0.28, rgba(c, 0.95));
+        g.addColorStop(1, rgba(c, 0));
+        c2.globalAlpha = Math.max(0, Math.min(1, px / 90, (w - px) / 90));
+        c2.fillStyle = g;
+        c2.beginPath(); c2.arc(px, py, 12, 0, Math.PI * 2); c2.fill();
+      }
+      c2.globalAlpha = 1;
+    }
+    function fit() {
+      var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr));
+      c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paint();
+    }
+    function loop(ts) {
+      var dt = prev ? Math.min(50, ts - prev) : 16; prev = ts;
+      time += dt;
+      if (Math.random() < 0.03 && dots.length < 7) dots.push({ i: Math.floor(Math.random() * m), x: -12, v: 0.11 + Math.random() * 0.1 });
+      for (var j = dots.length - 1; j >= 0; j--) { dots[j].x += dots[j].v * dt; if (dots[j].x > w + 12) dots.splice(j, 1); }
+      paint();
+      frame = requestAnimationFrame(loop);
+    }
+    function play() { if (!frame && !reduce && seen && !doc.hidden) { prev = 0; frame = requestAnimationFrame(loop); } }
+    function pause() { if (frame) { cancelAnimationFrame(frame); frame = 0; } }
+
+    fit();
+    for (var s = 0; s < 4; s++) dots.push({ i: (s * 2 + 1) % m, x: w * (0.16 + s * 0.22), v: 0.13 });
+    paint();
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(cv);
+    else window.addEventListener("resize", fit);
+    if (reduce) return;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        seen = entries[0].isIntersecting;
+        if (seen) play(); else pause();
+      }).observe(cv);
+    } else { seen = true; play(); }
+    doc.addEventListener("visibilitychange", function () { if (doc.hidden) pause(); else play(); });
+  })();
 
   /* Schlussaufruf: Glasfasern in den Logofarben, gebündelt von links, aufgefächert nach rechts */
   var canvas = doc.querySelector(".cta canvas");
